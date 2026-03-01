@@ -1,2 +1,320 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+/* ================================
+   COULEURS ET POLICES
+================================ */
+:root {
+  --rose:        #e8a4b8;   /* rose principal */
+  --rose-clair:  #faeef4;   /* rose très pâle (fond des tags) */
+  --rose-fonce:  #c4688a;   /* rose foncé (titres, accents) */
+  --lavande:     #f0ecfb;   /* lavande pâle */
+  --peche:       #fdf0e8;   /* pêche pâle */
+  --fond:        #fdf8f5;   /* couleur de fond de la page */
+  --texte:       #2d2230;   /* couleur du texte principal */
+  --gris:        #9a8898;   /* texte secondaire gris */
+  --bordure:     #eddde8;   /* couleur des lignes et bordures */
+}
+
+/* ================================
+   MISE EN PAGE GÉNÉRALE
+================================ */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--fond);
+  color: var(--texte);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  line-height: 1.6;
+  width: 210mm;
+  height: 297mm;
+  overflow: hidden;
+  padding: 13mm 14mm;
+}
+
+/* ================================
+   EN-TÊTE : NOM + CONTACTS
+================================ */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid var(--bordure);
+  margin-bottom: 14px;
+}
+
+/* --- Nom --- */
+h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px;
+  font-weight: 400;
+  line-height: 0.9;
+  color: var(--texte);
+}
+
+/* Le prénom en rose italique */
+h1 em {
+  font-style: italic;
+  color: var(--rose-fonce);
+}
+
+/* Sous-titre sous le nom */
+.metier {
+  font-size: 9px;
+  color: var(--gris);
+  margin-top: 6px;
+  letter-spacing: 0.04em;
+}
+
+/* --- Contacts --- */
+.contacts {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.contacts a,
+.contacts span {
+  font-size: 8.5px;
+  color: var(--gris);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Petit point rose devant chaque contact */
+.contacts a::before,
+.contacts span::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--rose);
+}
+
+/* ================================
+   MISE EN PAGE DEUX COLONNES
+================================ */
+.colonnes {
+  display: grid;
+  grid-template-columns: 1fr 85mm;
+  gap: 14px;
+}
+
+/* ================================
+   TITRES DE SECTIONS
+================================ */
+h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--texte);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Ligne décorative après le titre */
+h2::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, var(--bordure), transparent);
+}
+
+/* ================================
+   SECTION : PROFIL
+================================ */
+.profil {
+  margin-bottom: 12px;
+}
+
+.profil p {
+  font-size: 9px;
+  color: var(--gris);
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+.profil p strong {
+  color: var(--texte);
+  font-weight: 500;
+}
+
+/* ================================
+   SECTION : EXPÉRIENCES
+================================ */
+.experiences {
+  margin-bottom: 12px;
+}
+
+.job {
+  margin-bottom: 10px;
+}
+
+.job:last-child {
+  margin-bottom: 0;
+}
+
+.job-ligne-titre {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.job-titre {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--texte);
+}
+
+.job-dates {
+  font-size: 7.5px;
+  color: var(--rose-fonce);
+  font-weight: 500;
+}
+
+.job-entreprise {
+  font-size: 8px;
+  color: var(--gris);
+  margin-bottom: 3px;
+}
+
+.job-description {
+  font-size: 8.5px;
+  color: var(--gris);
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+/* ================================
+   SECTION : COMPÉTENCES
+================================ */
+.competences {
+  margin-bottom: 12px;
+}
+
+.carte-competence {
+  background: white;
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  padding: 7px 10px;
+  margin-bottom: 6px;
+}
+
+.carte-competence:last-child {
+  margin-bottom: 0;
+}
+
+.competence-categorie {
+  font-size: 7.5px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--rose-fonce);
+  margin-bottom: 3px;
+}
+
+.competence-liste {
+  font-size: 8.5px;
+  color: var(--gris);
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+/* ================================
+   SECTION : FORMATION
+================================ */
+.formation {
+  margin-bottom: 12px;
+}
+
+.diplome {
+  margin-bottom: 7px;
+}
+
+.diplome:last-child {
+  margin-bottom: 0;
+}
+
+.diplome-nom {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--texte);
+  line-height: 1.2;
+}
+
+.diplome-ecole {
+  font-size: 8px;
+  color: var(--gris);
+  margin-top: 1px;
+}
+
+.diplome-annees {
+  font-size: 7.5px;
+  color: var(--rose-fonce);
+  font-weight: 500;
+  margin-top: 1px;
+}
+
+/* ================================
+   SECTION : LANGUES
+================================ */
+.langues {
+  display: flex;
+  gap: 6px;
+}
+
+.langue-carte {
+  flex: 1;
+  background: white;
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  padding: 7px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.langue-nom {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--texte);
+  line-height: 1;
+}
+
+/* Points de niveau */
+.niveau-points {
+  display: flex;
+  gap: 3px;
+}
+
+.niveau-points span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--bordure); /* point vide = gris */
+}
+
+.niveau-points span.plein {
+  background: var(--rose); /* point plein = rose */
+}
+
+.langue-niveau {
+  font-size: 7px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--rose-fonce);
+}
